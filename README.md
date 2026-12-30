@@ -18,7 +18,7 @@ memory. When something worth keeping happens, press **Alt+F10** to save it as an
 
 <p align="center">
   <a href="https://github.com/deltta0x/delta-clip/releases/latest"><strong>Download DELTA CLIP for Windows</strong></a> ·
-  <a href="https://deltta0x.github.io/delta-clip/"><strong>Visit the website</strong></a> ·
+  <a href="https://deltaclip.github.io/"><strong>Visit the website</strong></a> ·
   <a href="https://github.com/deltta0x/delta-clip/releases">All releases</a>
 </p>
 
