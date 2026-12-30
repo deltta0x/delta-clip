@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DELTA CLIP — Tactical Deck (Light)</title>
+  
+  
+  
+  
+  
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="range"].tactical-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+    }
+    input[type="range"].tactical-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 18px;
+      border-radius: 2px;
+      background: #121316;
+      border: 2px solid #CEEB62;
+      cursor: pointer;
+    }
+    input[type="range"].tactical-slider::-moz-range-thumb {
+      width: 14px;
+      height: 18px;
+      border-radius: 2px;
+      background: #121316;
+      border: 2px solid #CEEB62;
+      cursor: pointer;
+    }
+  </style>
+<style>@font-face{font-family:'Chakra Petch';src:url(/f/ChakraPetch-Bold.ttf);font-weight:100 900}@font-face{font-family:'Space Grotesk';src:url(/f/SpaceGrotesk.ttf);font-weight:100 900}@font-face{font-family:'IBM Plex Mono';src:url(/f/IBMPlexMono-SemiBold.ttf);font-weight:100 900}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:IBM Plex Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[multiple],[type=date],[type=datetime-local],[type=email],[type=month],[type=number],[type=password],[type=search],[type=tel],[type=text],[type=time],[type=url],[type=week],input:where(:not([type])),select,textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000}[multiple]:focus,[type=date]:focus,[type=datetime-local]:focus,[type=email]:focus,[type=month]:focus,[type=number]:focus,[type=password]:focus,[type=search]:focus,[type=tel]:focus,[type=text]:focus,[type=time]:focus,[type=url]:focus,[type=week]:focus,input:where(:not([type])):focus,select:focus,textarea:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:#2563eb}input::-moz-placeholder,textarea::-moz-placeholder{color:#6b7280;opacity:1}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-meridiem-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-year-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right .5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:none;background-position:0 0;background-repeat:unset;background-size:initial;padding-right:.75rem;-webkit-print-color-adjust:unset;print-color-adjust:unset}[type=checkbox],[type=radio]{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type=checkbox]{border-radius:0}[type=radio]{border-radius:100%}[type=checkbox]:focus,[type=radio]:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}[type=checkbox]:checked,[type=radio]:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}[type=checkbox]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=checkbox]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=radio]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=radio]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:checked:focus,[type=checkbox]:checked:hover,[type=radio]:checked:focus,[type=radio]:checked:hover{border-color:transparent;background-color:currentColor}[type=checkbox]:indeterminate{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3E%3C/svg%3E");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}@media (forced-colors:active) {[type=checkbox]:indeterminate{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:indeterminate:focus,[type=checkbox]:indeterminate:hover{border-color:transparent;background-color:currentColor}[type=file]{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type=file]:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-1{bottom:.25rem}.left-0{left:0}.right-0{right:0}.right-1{right:.25rem}.top-0{top:0}.col-span-3{grid-column:span 3/span 3}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16/9}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.min-h-\[820px\]{min-height:820px}.min-h-\[884px\]{min-height:884px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[220px\]{max-width:220px}.max-w-\[460px\]{max-width:460px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.select-text{-webkit-user-select:text;-moz-user-select:text;user-select:text}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.\!items-stretch{align-items:stretch!important}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-gutter-md{gap:12px}.gap-gutter-sm{gap:8px}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded-md{border-radius:6px}.rounded-sm{border-radius:2px}.rounded-bl-sm{border-bottom-left-radius:2px}.rounded-br-sm{border-bottom-right-radius:2px}.rounded-tl-sm{border-top-left-radius:2px}.rounded-tr-sm{border-top-right-radius:2px}.border{border-width:1px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-l-2{border-left-width:2px}.border-r-2{border-right-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-light-accent-ink{--tw-border-opacity:1;border-color:rgb(74 102 0/var(--tw-border-opacity,1))}.border-light-outline{--tw-border-opacity:1;border-color:rgb(207 213 223/var(--tw-border-opacity,1))}.border-light-outline-subtle{--tw-border-opacity:1;border-color:rgb(226 230 238/var(--tw-border-opacity,1))}.border-b-light-accent-ink{--tw-border-opacity:1;border-bottom-color:rgb(74 102 0/var(--tw-border-opacity,1))}.bg-light-accent-ink{--tw-bg-opacity:1;background-color:rgb(74 102 0/var(--tw-bg-opacity,1))}.bg-light-on-surface-muted{--tw-bg-opacity:1;background-color:rgb(82 88 102/var(--tw-bg-opacity,1))}.bg-light-surface{--tw-bg-opacity:1;background-color:rgb(242 244 247/var(--tw-bg-opacity,1))}.bg-light-surface-card{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-light-surface-well{--tw-bg-opacity:1;background-color:rgb(230 233 239/var(--tw-bg-opacity,1))}.bg-on-primary{--tw-bg-opacity:1;background-color:rgb(9 13 16/var(--tw-bg-opacity,1))}.bg-on-surface-muted{--tw-bg-opacity:1;background-color:rgb(155 161 173/var(--tw-bg-opacity,1))}.bg-primary{--tw-bg-opacity:1;background-color:rgb(206 235 98/var(--tw-bg-opacity,1))}.bg-surface{--tw-bg-opacity:1;background-color:rgb(18 19 22/var(--tw-bg-opacity,1))}.bg-surface-well{--tw-bg-opacity:1;background-color:rgb(34 37 43/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-gutter-lg{padding:16px}.p-gutter-md{padding:12px}.p-page-margin{padding:16px}.px-1{padding-left:.25rem;padding-right:.25rem}.px-gutter-lg{padding-left:16px;padding-right:16px}.px-gutter-md{padding-left:12px;padding-right:12px}.px-gutter-sm{padding-left:8px;padding-right:8px}.px-page-margin{padding-left:16px;padding-right:16px}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-gutter-md{padding-top:12px;padding-bottom:12px}.py-gutter-sm{padding-top:8px;padding-bottom:8px}.pb-0\.5{padding-bottom:.125rem}.pr-8{padding-right:2rem}.pt-gutter-sm{padding-top:8px}.text-center{text-align:center}.text-right{text-align:right}.font-body{font-family:Space Grotesk,sans-serif}.font-headline{font-family:Chakra Petch,sans-serif}.font-label{font-family:Space Grotesk,sans-serif}.font-mono{font-family:IBM Plex Mono,monospace}.font-title{font-family:Chakra Petch,sans-serif}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-headline-lg{font-size:22px;line-height:26px;letter-spacing:.4px;font-weight:700}.text-headline-md{font-size:18px;line-height:22px;letter-spacing:.4px;font-weight:700}.text-label-lg{font-size:14px;font-weight:600}.text-label-lg,.text-label-md{line-height:18px;letter-spacing:0}.text-label-md{font-size:13px;font-weight:500}.text-label-sm{letter-spacing:.4px;font-weight:500}.text-label-sm,.text-mono-sm{font-size:12px;line-height:16px}.text-mono-sm{letter-spacing:.3px;font-weight:600}.text-title-md{font-size:15px;line-height:20px;letter-spacing:.6px;font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-tight{line-height:1.25}.text-light-accent-ink{--tw-text-opacity:1;color:rgb(74 102 0/var(--tw-text-opacity,1))}.text-light-on-surface{--tw-text-opacity:1;color:rgb(18 19 22/var(--tw-text-opacity,1))}.text-light-on-surface-muted{--tw-text-opacity:1;color:rgb(82 88 102/var(--tw-text-opacity,1))}.text-on-primary{--tw-text-opacity:1;color:rgb(9 13 16/var(--tw-text-opacity,1))}.text-on-surface{--tw-text-opacity:1;color:rgb(242 244 247/var(--tw-text-opacity,1))}.text-primary{--tw-text-opacity:1;color:rgb(206 235 98/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-100{opacity:1}.opacity-60{opacity:.6}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-light-accent-ink:hover{--tw-border-opacity:1;border-color:rgb(74 102 0/var(--tw-border-opacity,1))}.hover\:border-light-on-surface-muted:hover{--tw-border-opacity:1;border-color:rgb(82 88 102/var(--tw-border-opacity,1))}.hover\:text-light-on-surface:hover{--tw-text-opacity:1;color:rgb(18 19 22/var(--tw-text-opacity,1))}.hover\:opacity-95:hover{opacity:.95}.focus\:border-light-accent-ink:focus{--tw-border-opacity:1;border-color:rgb(74 102 0/var(--tw-border-opacity,1))}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}body{min-height:0!important;user-select:none;overflow-x:hidden}main[hidden]{display:none}</style></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[460px] min-h-[820px] bg-light-surface border-x border-light-outline flex flex-col">
+
+    <!-- Top Broadcast Hardware Header -->
+    <header class="px-page-margin py-gutter-sm bg-light-surface-card border-b border-light-outline flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-8 h-8 shrink-0"><img class="w-8 h-8" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjEwNCIgZmlsbD0iIzEyMTMxNiIgc3Ryb2tlPSIjMkQzMjNEIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OS42LCA4OS42KSBzY2FsZSg1LjIpIj4KICAgIDxwYXRoIGZpbGw9IiNDRUVCNjIiIGQ9IgogICAgICBNIDI2IDQ3CiAgICAgIEwgNDUuNSA0NwogICAgICBMIDMyLjUgMjMKICAgICAgTCAyMi4yIDQxLjUKICAgICAgTCAyNy42IDQzLjIKICAgICAgTCAxNC41IDQ3LjgKICAgICAgTCA5LjIgMzUuMAogICAgICBMIDE0LjYgMzcuMgogICAgICBMIDI4LjQgMTEuOAogICAgICBDIDMwLjIgOC42IDM0LjggOC42IDM2LjYgMTEuOAogICAgICBMIDU2LjggNDkuMgogICAgICBDIDU4LjQgNTIuMSA1Ni4zIDU1LjYgNTMuMCA1NS42CiAgICAgIEwgMjYgNTUuNgogICAgICBaCiAgICAiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""></div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface uppercase">DELTA CLIP</h1>
+      </div>
+
+      <div class="flex items-center gap-1 text-light-on-surface-muted">
+        <button type="button" aria-label="Minimize" class="w-8 h-8 rounded-sm bg-light-surface-well border border-light-outline flex items-center justify-center hover:text-light-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M200-450v-60h560v60H200Z"/></svg></span>
+        </button>
+        <button type="button" aria-label="Close" class="w-8 h-8 rounded-sm bg-light-surface-well border border-light-outline flex items-center justify-center hover:text-light-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Divided Hardware Deck Navigation -->
+    <nav aria-label="Primary" class="grid grid-cols-3 bg-light-surface-card border-b border-light-outline">
+      <a href="./RecordTacticalLight.html" aria-current="page" class="py-gutter-md px-gutter-sm flex items-center justify-center gap-1.5 bg-light-surface-well border-b-2 border-light-accent-ink text-light-accent-ink">
+        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M480-294q78 0 132-54t54-132q0-78-54-132t-132-54q-78 0-132 54t-54 132q0 78 54 132t132 54Zm0 214q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Z"/></svg></span>
+        <span data-design-text-token="title-md" class="font-title text-title-md uppercase">Record</span>
+      </a>
+      <a href="../library-tactical-light/LibraryTacticalLight.html" class="py-gutter-md px-gutter-sm flex items-center justify-center gap-1.5 border-l border-light-outline text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-18.5T80-220v-520q0-23 18-41.5t42-18.5h281l60 60h339q23 0 41.5 18.5T880-680v460q0 23-18.5 41.5T820-160H140Zm0-60h680v-460H456l-60-60H140v520Zm0 0v-520 520Z"/></svg></span>
+        <span data-design-text-token="title-md" class="font-title text-title-md uppercase">Library</span>
+      </a>
+      <a href="../settings-tactical-light/SettingsTacticalLight.html" class="py-gutter-md px-gutter-sm flex items-center justify-center gap-1.5 border-l border-light-outline text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg></span>
+        <span data-design-text-token="title-md" class="font-title text-title-md uppercase">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Main Hardware Deck -->
+    <main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+
+      <!-- Primary Capture Module with HUD Corner Reticles -->
+      <section class="relative bg-light-surface-card border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <span class="pointer-events-none absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-light-accent-ink rounded-tl-sm" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-light-accent-ink rounded-tr-sm" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-light-accent-ink rounded-bl-sm" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-light-accent-ink rounded-br-sm" aria-hidden="true"></span>
+
+        <!-- Instant Replay Rocker Row -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted uppercase">Buffer Status</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Instant Replay</span>
+          </div>
+          <button type="button" id="replay-toggle" role="switch" aria-checked="true" aria-label="Toggle Instant Replay" class="w-12 h-6 rounded-sm bg-primary border border-light-outline p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-5 h-full rounded-sm bg-on-primary"></span>
+          </button>
+        </div>
+
+        <!-- Replay Length Keycap Strip -->
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-subtle">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Replay Length</span>
+          <div class="grid grid-cols-3 gap-1 bg-light-surface-well p-1 rounded-sm border border-light-outline">
+            <button type="button" data-length="30s" class="length-btn px-gutter-md py-1 rounded-sm bg-primary text-on-primary transition-colors">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">30s</span>
+            </button>
+            <button type="button" data-length="60s" class="length-btn px-gutter-md py-1 rounded-sm text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">60s</span>
+            </button>
+            <button type="button" data-length="2m" class="length-btn px-gutter-md py-1 rounded-sm text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">2m</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Capture Profile Readout -->
+        <button type="button" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-well border border-light-outline flex items-center justify-between text-light-on-surface hover:border-light-on-surface-muted transition-colors">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-accent-ink" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M334-120v-60h86v-100H140q-24 0-42-18t-18-42v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 24-18 42t-42 18H540v100h86v60H334ZM140-340h680v-440H140v440Zm0 0v-440 440Z"/></svg></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1080P · 60 FPS · HIGH</span>
+          </div>
+          
+        </button>
+
+        <!-- Primary High-Visibility Volt-Lime Capture Slab -->
+        <button type="button" id="clip-that-btn" class="w-full px-gutter-lg py-gutter-md rounded-md bg-primary border border-light-outline text-on-primary flex items-center justify-between gap-gutter-md hover:opacity-95 active:scale-[0.99] transition-transform">
+          <div class="flex items-center gap-gutter-md">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7.05 16.95A7 7 0 1 0 5 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+              <polygon points="2.4,11.5 7.6,11.5 5,15" fill="currentColor"></polygon>
+              <polygon points="10.2,9.2 10.2,14.8 14.8,12" fill="currentColor"></polygon>
+            </svg>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase">Clip That</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="px-gutter-sm py-1 rounded-sm bg-on-primary text-primary font-mono text-mono-sm uppercase">save</span>
+        </button>
+      </section>
+
+      <!-- Audio Mixer Module -->
+      <section class="bg-light-surface-card border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M560-131v-62q97-28 158.5-107.5T780-481q0-101-61-181T560-769v-62q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm420 48v-337q55 17 87.5 64T660-480q0 57-33 104t-87 64ZM420-648 307-540H180v120h127l113 109v-337Zm-94 168Z"/></svg></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">System Audio</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle System Audio" class="audio-switch w-11 h-6 rounded-sm bg-primary border border-light-outline p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-4 h-full rounded-sm bg-on-primary"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M480-423q-43 0-72-30.92-29-30.91-29-75.08v-251q0-41.67 29.44-70.83Q437.88-880 479.94-880t71.56 29.17Q581-821.67 581-780v251q0 44.17-29 75.08Q523-423 480-423Zm0-228Zm-30 531v-136q-106-11-178-89t-72-184h60q0 91 64.29 153t155.5 62q91.21 0 155.71-62Q700-438 700-529h60q0 106-72 184t-178 89v136h-60Zm30-363q18 0 29.5-13.5T521-529v-251q0-17-11.79-28.5T480-820q-17.42 0-29.21 11.5T439-780v251q0 19 11.5 32.5T480-483Z"/></svg></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Microphone</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Microphone" class="audio-switch w-11 h-6 rounded-sm bg-primary border border-light-outline p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-4 h-full rounded-sm bg-on-primary"></span>
+          </button>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline-subtle flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-muted shrink-0" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M285-240v-480h60v480h-60ZM450-80v-800h60v800h-60ZM120-400v-160h60v160h-60Zm495 160v-480h60v480h-60Zm165-160v-160h60v160h-60Z"/></svg></span>
+          <div class="relative flex-1 flex items-center">
+            <div class="w-full h-2 rounded-sm bg-light-surface-well border border-light-outline overflow-hidden">
+              <div id="mic-fill" class="h-full bg-light-accent-ink" style="width: 100%;"></div>
+            </div>
+            <input id="mic-slider" type="range" min="0" max="100" value="100" aria-label="Microphone volume" class="tactical-slider absolute inset-0 w-full h-full opacity-100">
+          </div>
+          <span id="mic-value" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent-ink tabular-nums w-10 text-right">100%</span>
+        </div>
+      </section>
+
+      <!-- Recent Clips -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface uppercase">Recent Clips</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <article class="bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+            <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+              <img data-x="image_1.png" alt="Call of Duty clip" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">00:30</span>
+            </div>
+            <div class="px-1 pb-0.5 flex flex-col">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Call of Duty</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">12.6 MB · 2m</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+            <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+              <img data-x="image_2.png" alt="Forza Horizon 5 clip" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">00:60</span>
+            </div>
+            <div class="px-1 pb-0.5 flex flex-col">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Forza Horizon 5</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">18.3 MB · 5m</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+            <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+              <img data-x="image_3.png" alt="Genshin Impact clip" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">01:59</span>
+            </div>
+            <div class="px-1 pb-0.5 flex flex-col">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Genshin Impact</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">32.1 MB · 8m</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+            <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+              <img data-x="image_4.png" alt="Minecraft clip" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">00:30</span>
+            </div>
+            <div class="px-1 pb-0.5 flex flex-col">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Minecraft</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">8.7 MB · 12m</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+            <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+              <img data-x="image_5.png" alt="Valorant clip" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">00:60</span>
+            </div>
+            <div class="px-1 pb-0.5 flex flex-col">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Valorant</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">14.9 MB · 15m</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+            <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+              <img data-x="image_6.png" alt="Cyberpunk 2077 clip" class="w-full h-full object-cover">
+              <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">01:59</span>
+            </div>
+            <div class="px-1 pb-0.5 flex flex-col">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Cyberpunk 2077</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">29.4 MB · 20m</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main><main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+
+      <!-- Storage & Clip Count Telemetry Strip -->
+      <section class="relative bg-light-surface-card border border-light-outline rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+        <span class="pointer-events-none absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-light-accent-ink rounded-tl-sm" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-light-accent-ink rounded-tr-sm" aria-hidden="true"></span>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted uppercase">Clip Archive</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface uppercase tabular-nums">6 Clips · 116.0 MB</span>
+        </div>
+        <button type="button" class="px-gutter-md py-1.5 rounded-sm bg-light-surface-well border border-light-outline text-light-on-surface hover:border-light-accent-ink transition-colors flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-light-accent-ink" aria-hidden="true"><svg fill="currentColor" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 -960 960 960"><path d="M140-160q-23 0-41.5-18.5T80-220v-520q0-23 18.5-41.5T140-800h281l60 60h339q23 0 41.5 18.5T880-680H455l-60-60H140v520l102-400h698L833-206q-6 24-22 35t-41 11H140Zm63-60h572l84-340H287l-84 340Zm0 0 84-340-84 340Zm-63-460v-60 60Z"/></svg></span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">Open Folder</span>
+        </button>
+      </section>
+
+      <!-- Game Filter Keycaps -->
+      <section class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Filter clips by game">
+        <button type="button" data-game="All" class="game-chip px-gutter-md py-1 rounded-sm bg-primary border border-light-outline text-on-primary transition-colors">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">All</span>
+        </button>
+        <button type="button" data-game="Valorant" class="game-chip px-gutter-md py-1 rounded-sm bg-light-surface-card border border-light-outline text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">Valorant</span>
+        </button>
+        <button type="button" data-game="Apex" class="game-chip px-gutter-md py-1 rounded-sm bg-light-surface-card border border-light-outline text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">Apex</span>
+        </button>
+        <button type="button" data-game="CS2" class="game-chip px-gutter-md py-1 rounded-sm bg-light-surface-card border border-light-outline text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">CS2</span>
+        </button>
+        <button type="button" data-game="Forza" class="game-chip px-gutter-md py-1 rounded-sm bg-light-surface-card border border-light-outline text-light-on-surface-muted hover:text-light-on-surface transition-colors">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">Forza</span>
+        </button>
+      </section>
+
+      <!-- 3-Column Tactical Clip Grid -->
+      <section class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <article data-game="Valorant" class="lib-clip bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+          <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+            <img data-x="image_1.png" alt="Valorant clip" class="w-full h-full object-cover">
+            <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">00:30</span>
+          </div>
+          <div class="px-1 pb-0.5 flex flex-col">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Valorant</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">14.9 MB · 4m</span>
+          </div>
+        </article>
+
+        <article data-game="Apex" class="lib-clip bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+          <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+            <img data-x="image_2.png" alt="Apex Legends clip" class="w-full h-full object-cover">
+            <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">01:00</span>
+          </div>
+          <div class="px-1 pb-0.5 flex flex-col">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Apex Legends</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">28.4 MB · 18m</span>
+          </div>
+        </article>
+
+        <article data-game="CS2" class="lib-clip bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+          <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+            <img data-x="image_3.png" alt="Counter-Strike 2 clip" class="w-full h-full object-cover">
+            <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">00:30</span>
+          </div>
+          <div class="px-1 pb-0.5 flex flex-col">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">CS2</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">12.6 MB · 1h</span>
+          </div>
+        </article>
+
+        <article data-game="Forza" class="lib-clip bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+          <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+            <img data-x="image_4.png" alt="Forza Horizon 5 clip" class="w-full h-full object-cover">
+            <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">01:59</span>
+          </div>
+          <div class="px-1 pb-0.5 flex flex-col">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Forza Horizon 5</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">31.2 MB · 3h</span>
+          </div>
+        </article>
+
+        <article data-game="Valorant" class="lib-clip bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+          <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+            <img data-x="image_5.png" alt="Call of Duty clip" class="w-full h-full object-cover">
+            <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">00:30</span>
+          </div>
+          <div class="px-1 pb-0.5 flex flex-col">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Call of Duty</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">11.8 MB · 5h</span>
+          </div>
+        </article>
+
+        <article data-game="Apex" class="lib-clip bg-light-surface-card border border-light-outline rounded-md p-1 flex flex-col gap-1">
+          <div class="relative aspect-video w-full rounded-sm overflow-hidden bg-light-surface-well">
+            <img data-x="image_6.png" alt="Elden Ring clip" class="w-full h-full object-cover">
+            <span data-design-text-token="mono-sm" class="absolute bottom-1 right-1 px-1 rounded-sm bg-surface text-on-surface font-mono text-mono-sm tabular-nums">01:00</span>
+          </div>
+          <div class="px-1 pb-0.5 flex flex-col">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Elden Ring</h2>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-muted tabular-nums truncate">17.1 MB · 1d</span>
+          </div>
+        </article>
+      </section>
+    </main><main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+
+      <!-- General Module -->
+      <section class="bg-light-surface-card border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="label-sm" class="font-mono text-label-sm text-light-accent-ink uppercase">01 // General</h2>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Launch with Windows</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Launch with Windows" class="setting-switch w-11 h-6 rounded-sm bg-primary border border-light-outline p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-4 h-full rounded-sm bg-on-primary"></span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-subtle">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Save Hotkey</span>
+          <span data-design-text-token="mono-sm" class="px-gutter-sm py-1 rounded-sm bg-light-surface-well border border-light-outline font-mono text-mono-sm text-light-on-surface">ALT + F10</span>
+        </div>
+      </section>
+
+      <!-- Video Module -->
+      <section class="bg-light-surface-card border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="label-sm" class="font-mono text-label-sm text-light-accent-ink uppercase">02 // Video</h2>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <label for="res-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Resolution</label>
+          <select id="res-select" class="bg-light-surface-well border border-light-outline rounded-sm px-gutter-md pr-8 py-1 font-mono text-mono-sm text-light-on-surface focus:border-light-accent-ink focus:ring-0">
+            <option selected>1080p Full HD</option>
+            <option>1440p QHD</option>
+            <option>720p HD</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-subtle">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Frame Rate</span>
+          <div class="grid grid-cols-3 gap-1 bg-light-surface-well p-1 rounded-sm border border-light-outline">
+            <button type="button" class="fps-btn px-gutter-sm py-1 rounded-sm text-light-on-surface-muted hover:text-light-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">30</span>
+            </button>
+            <button type="button" class="fps-btn px-gutter-sm py-1 rounded-sm bg-primary text-on-primary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">60</span>
+            </button>
+            <button type="button" class="fps-btn px-gutter-sm py-1 rounded-sm text-light-on-surface-muted hover:text-light-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">120</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audio Module -->
+      <section class="bg-light-surface-card border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="label-sm" class="font-mono text-label-sm text-light-accent-ink uppercase">03 // Audio</h2>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <label for="mic-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mic Input</label>
+          <select id="mic-select" class="bg-light-surface-well border border-light-outline rounded-sm px-gutter-md pr-8 py-1 font-mono text-mono-sm text-light-on-surface focus:border-light-accent-ink focus:ring-0">
+            <option selected>HyperX QuadCast</option>
+            <option>System Default</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-subtle">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Separate Audio Tracks</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Separate Audio Tracks" class="setting-switch w-11 h-6 rounded-sm bg-primary border border-light-outline p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-4 h-full rounded-sm bg-on-primary"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Storage Module -->
+      <section class="bg-light-surface-card border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="label-sm" class="font-mono text-label-sm text-light-accent-ink uppercase">04 // Storage</h2>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Clips Folder</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted truncate">D:\Clips\DELTA CLIP</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-subtle">
+          <label for="cap-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Max Folder Size</label>
+          <select id="cap-select" class="bg-light-surface-well border border-light-outline rounded-sm px-gutter-md pr-8 py-1 font-mono text-mono-sm text-light-on-surface focus:border-light-accent-ink focus:ring-0">
+            <option>20 GB</option>
+            <option selected>50 GB</option>
+            <option>100 GB</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Bottom Action Bar -->
+      <div class="mt-auto grid grid-cols-2 gap-gutter-sm pt-gutter-sm">
+        <a href="../record-tactical-light/RecordTacticalLight.html" class="py-gutter-md rounded-md bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center hover:border-light-on-surface-muted transition-colors">
+          <span data-design-text-token="title-md" class="font-title text-title-md uppercase">Cancel</span>
+        </a>
+        <a href="../record-tactical-light/RecordTacticalLight.html" class="py-gutter-md rounded-md bg-primary border border-light-outline text-on-primary flex items-center justify-center hover:opacity-95 transition-opacity">
+          <span data-design-text-token="title-md" class="font-title text-title-md uppercase">Done</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  
+
+
+</body></html>

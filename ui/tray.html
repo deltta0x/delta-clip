@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:'Chakra Petch';src:url(/f/ChakraPetch-Bold.ttf)}@font-face{font-family:'Space Grotesk';src:url(/f/SpaceGrotesk.ttf)}@font-face{font-family:'IBM Plex Mono';src:url(/f/IBMPlexMono-SemiBold.ttf)}
+:root{--bg:#222429;--line:rgba(255,255,255,.08);--box:#1a1c21;--boxline:#2c3039;--btn:#2a2d35;--btnline:#383c47;--text:#f2f4f7;--muted:#a1a8b8;--hover:#2e3139;--sel:#333740;--off:#5e6473}
+:root.light{--bg:#f9fafb;--line:rgba(18,19,22,.08);--box:#f3f4f6;--boxline:#e5e7eb;--btn:#fff;--btnline:#d1d5db;--text:#121316;--muted:#5b6170;--hover:#e5e7eb;--sel:#e5e7eb;--off:#9ca3af}
+*{margin:0;box-sizing:border-box;user-select:none;cursor:default}
+body{overflow:hidden;background:var(--bg);color:var(--text);font:500 12px 'Space Grotesk',sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);flex:none}
+header svg{width:22px;height:22px}
+header em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600}
+button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;flex:none}
+button svg{width:15px;height:15px;flex:none}
+button span{white-space:nowrap}
+/* left click: flyout */
+.fly-mode{padding:10px;gap:8px}
+.fly-mode header{padding:2px 4px 8px}
+.fly-mode header em{color:var(--strong);background:color-mix(in srgb,var(--acc) 14%,transparent);padding:2px 7px;border-radius:4px}
+.fly-mode header em.rec{color:#ef4444;background:rgba(239,68,68,.14)}
+.target{display:flex;justify-content:space-between;align-items:center;background:var(--box);border:1px solid var(--boxline);border-radius:6px;padding:8px 10px;font-size:11.5px;color:var(--muted);height:32px}
+.target b{color:var(--text);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.two button{justify-content:center;gap:6px;height:34px;border-radius:5px;background:var(--btn);border:1px solid var(--btnline)}
+.two button svg{width:14px;height:14px}
+#rec svg{color:var(--strong)}
+#rec.on,#rec.on svg{color:#ef4444}
+.two button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+:root.light .two button.main{background:#121316;border-color:#121316;color:var(--acc)}
+.two button:hover:not(:disabled){filter:brightness(1.08)}
+.list{display:flex;flex-direction:column;gap:1px;padding-top:2px}
+.fly-mode .row{height:30px;padding:0 8px;border-radius:4px;font-size:12.5px}
+.fly-mode .row svg{color:var(--muted)}
+.fly-mode .row:hover{background:var(--hover)}
+.fly-mode .row:hover::after{content:'›';margin-left:auto;color:var(--muted);font-size:13px}
+/* right click: task menu */
+.menu{padding:6px}
+.menu header{padding:7px 10px 8px;margin-bottom:4px}
+.menu header em{color:var(--muted);font-weight:500}
+.menu header em.rec{color:#ef4444}
+.label{padding:5px 10px 3px;color:var(--muted);font-size:11px;font-weight:700}
+.menu .row{position:relative;height:32px;padding:0 10px;border-radius:4px;font-size:13px;gap:10px}
+.menu .row svg{color:var(--muted)}
+.menu .row.task svg{color:var(--strong)}
+.menu .row:hover:not(:disabled){background:var(--sel)}
+.menu .row:hover:not(:disabled)::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--strong)}
+.menu .row:disabled,.menu .row:disabled svg{color:var(--off)}
+.menu .row[data-a=stop]:not(:disabled) svg{color:#ef4444}
+kbd{margin-left:auto;font:500 11px 'Space Grotesk';color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:5px 8px}
+.menu .fly,.fly-mode .menu-only{display:none}
+</style><header><svg viewBox="0 0 512 512"><rect x="16" y="16" width="480" height="480" rx="104" fill="#121316"/><path transform="translate(89.6 89.6) scale(5.2)" fill="var(--acc)" d="
+      M 26 47
+      L 45.5 47
+      L 32.5 23
+      L 22.2 41.5
+      L 27.6 43.2
+      L 14.5 47.8
+      L 9.2 35.0
+      L 14.6 37.2
+      L 28.4 11.8
+      C 30.2 8.6 34.8 8.6 36.6 11.8
+      L 56.8 49.2
+      C 58.4 52.1 56.3 55.6 53.0 55.6
+      L 26 55.6
+      Z
+    "/></svg>Delta Clip<em id="badge"></em></header>
+<div class="fly target">Capture Target<b id="target"></b></div>
+<div class="fly two"><button class="main" data-a="save"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5a5 5 0 1 1 1.4 3.6"/><path d="M3 4.2v3.3h3.3"/></svg><span>Save Replay</span></button><button id="rec"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2.3" fill="currentColor" stroke="none"/></svg><span></span></button></div>
+<div class="fly list"><button class="row" data-a="folder"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 4.2c0-.6.5-1 1-1h3l1.3 1.5h5.3c.6 0 1 .4 1 1v6.1c0 .6-.4 1-1 1H3.2c-.5 0-1-.4-1-1V4.2Z"/></svg><span>Open Clips Folder</span></button><button class="row" data-a="dashboard"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.8" width="11" height="10.4" rx="1.6"/><path d="M2.5 6h11M6.5 6v7.2"/></svg><span>Open Dashboard</span></button><button class="row" data-a="settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.1"/><path d="M8 2.2v1.3M8 12.5v1.3M3.9 3.9l.9.9M11.2 11.2l.9.9M2.2 8h1.3M12.5 8h1.3M3.9 12.1l.9-.9M11.2 4.8l.9-.9"/></svg><span>Settings</span></button></div>
+<div class="menu-only"><div class="label">Tasks</div>
+<button class="row task" data-a="save"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5a5 5 0 1 1 1.4 3.6"/><path d="M3 4.2v3.3h3.3"/></svg><span>Save Replay</span><kbd id="hk"></kbd></button>
+<button class="row task" data-a="record"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2.3" fill="currentColor" stroke="none"/></svg><span>Start Recording</span><kbd id="rhk"></kbd></button>
+<button class="row task" data-a="stop"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="8" height="8" rx="1"/></svg><span>Stop Recording</span></button>
+<hr><button class="row" data-a="folder"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 4.2c0-.6.5-1 1-1h3l1.3 1.5h5.3c.6 0 1 .4 1 1v6.1c0 .6-.4 1-1 1H3.2c-.5 0-1-.4-1-1V4.2Z"/></svg><span>Open Clips Folder</span></button><button class="row" data-a="dashboard"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.8" width="11" height="10.4" rx="1.6"/><path d="M2.5 6h11M6.5 6v7.2"/></svg><span>Open Dashboard</span></button><button class="row" data-a="settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.1"/><path d="M8 2.2v1.3M8 12.5v1.3M3.9 3.9l.9.9M11.2 11.2l.9.9M2.2 8h1.3M12.5 8h1.3M3.9 12.1l.9-.9M11.2 4.8l.9-.9"/></svg><span>Settings</span></button><hr><button class="row" data-a="quit"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v5"/><path d="M5 4.2a5 5 0 1 0 6 0"/></svg><span>Quit Delta Clip</span></button></div>
+<script>
+const $=s=>document.querySelector(s),r=document.documentElement,post=(k,v)=>window.ipc.postMessage(JSON.stringify({k,v}));
+const n=parseInt(S.accent.slice(1),16),dim=((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000<130;
+r.style.setProperty('--acc',S.accent);r.style.setProperty('--on',dim?'#fff':'#121316');r.style.setProperty('--strong',S.dark?S.accent:`color-mix(in srgb,${S.accent} 45%,#000)`);
+r.classList.toggle('light',!S.dark);document.body.className=S.menu?'menu':'fly-mode';
+const secs=S.seconds<=60||S.seconds%60?S.seconds+'s':S.seconds/60+'m';
+$('#badge').textContent=S.recording?'● Recording':S.menu?(S.running?secs+' Buffer':'Replay off'):(S.running?'● '+secs+' Replay':'Replay off');$('#badge').className=S.recording?'rec':'';
+$('#target').textContent=(S.resolution?S.resolution+'p':'Native')+' · '+S.fps+' FPS';$('#hk').textContent=S.hk;$('#rhk').textContent=S.rhk;
+$('#rec').dataset.a=S.recording?'stop':'record';$('#rec').classList.toggle('on',S.recording);$('#rec span').textContent=S.recording?'Stop Rec':'Start Rec';
+$('.menu-only [data-a=stop]').disabled=!S.recording;$('.menu-only [data-a=record]').disabled=S.recording;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>post('act',b.dataset.a));
+oncontextmenu=e=>e.preventDefault();onkeydown=e=>e.key==='Escape'&&post('close');setTimeout(()=>post('ready'),30);
+</script>

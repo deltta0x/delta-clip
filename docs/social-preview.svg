@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="DELTA CLIP: your last seconds, one hotkey away">
+<rect x="3" y="3" width="1274" height="634" rx="24" fill="#121316" stroke="#CEEB62" stroke-width="6"/>
+<svg x="120" y="200" width="240" height="240" viewBox="0 0 512 512">
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="#121316" stroke="#2D323D" stroke-width="4"/>
+  <g transform="translate(89.6, 89.6) scale(5.2)">
+    <path fill="#CEEB62" d="
+      M 26 47
+      L 45.5 47
+      L 32.5 23
+      L 22.2 41.5
+      L 27.6 43.2
+      L 14.5 47.8
+      L 9.2 35.0
+      L 14.6 37.2
+      L 28.4 11.8
+      C 30.2 8.6 34.8 8.6 36.6 11.8
+      L 56.8 49.2
+      C 58.4 52.1 56.3 55.6 53.0 55.6
+      L 26 55.6
+      Z
+    "/>
+  </g>
+</svg>
+
+<g font-family="Segoe UI, system-ui, sans-serif">
+<text x="420" y="300" font-size="104" font-weight="700" fill="#ffffff">DELTA CLIP</text>
+<text x="420" y="352" font-size="30" fill="#a9aebb">Your last seconds, one hotkey away.</text>
+<rect x="420" y="386" width="113" height="40" rx="6" fill="#1b1d22" stroke="#2e323b"/><text x="476.5" y="412" font-size="18" fill="#e7e9ee" text-anchor="middle">Alt+F10</text><rect x="547" y="386" width="223" height="40" rx="6" fill="#1b1d22" stroke="#2e323b"/><text x="658.5" y="412" font-size="18" fill="#e7e9ee" text-anchor="middle">Hardware encoding</text><rect x="784" y="386" width="201" height="40" rx="6" fill="#1b1d22" stroke="#2e323b"/><text x="884.5" y="412" font-size="18" fill="#e7e9ee" text-anchor="middle">Windows 10 / 11</text>
+</g>
+</svg>

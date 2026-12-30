@@ -1,0 +1,45 @@
+name: build
+
+# Every push and pull request is built. Pushing a tag like v1.7.9 (matching the
+# version in Cargo.toml) also publishes a release with the installer.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to publish releases
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 nsis
+          rustup target add x86_64-pc-windows-gnu
+
+      - name: Check the tag matches Cargo.toml
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" <(tr -d '\r' < Cargo.toml)
+
+      - name: Build
+        run: |
+          cargo build --release --locked
+          makensis -V2 installer.nsi
+          mkdir dist && cp "DELTA CLIP"*Setup.exe dist/DELTA-CLIP-Setup.exe
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: DELTA-CLIP-Setup
+          path: dist/DELTA-CLIP-Setup.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/DELTA-CLIP-Setup.exe --title "DELTA CLIP $GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md

@@ -1,0 +1,6 @@
+# DELTA CLIP is built with the MinGW toolchain (see README, "Building from source").
+[build]
+target = "x86_64-pc-windows-gnu"
+
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-Lnative=vendor"]

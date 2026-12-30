@@ -1,0 +1,1 @@
+- Updates from inside the app: DELTA CLIP checks GitHub when it opens, and Settings has "Check for Updates".
