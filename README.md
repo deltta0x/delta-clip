@@ -1,3 +1,5 @@
+<h1 align="center">DELTA CLIP — Windows Screen Recorder &amp; Instant Replay</h1>
+
 <p align="center">
   <img src="docs/banner.svg" alt="DELTA CLIP: your last seconds, one hotkey away" width="100%">
 </p>
@@ -9,9 +11,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/deltta0x/delta-clip?color=ceeb62" alt="MIT license"></a>
 </p>
 
-**DELTA CLIP** keeps the last seconds of your screen in memory. When something worth
-keeping happens, press **Alt+F10** and it is saved as an MP4. **Ctrl+Alt+F9** starts
-and stops a normal recording.
+**DELTA CLIP** is a Windows screen recorder and instant replay app for gameplay,
+desktop clips and everyday recordings. It keeps the last seconds of your screen in
+memory. When something worth keeping happens, press **Alt+F10** to save it as an MP4.
+**Ctrl+Alt+F9** starts and stops a normal recording.
+
+<p align="center">
+  <a href="https://github.com/deltta0x/delta-clip/releases/latest"><strong>Download DELTA CLIP for Windows</strong></a> ·
+  <a href="https://github.com/deltta0x/delta-clip/releases">All releases</a>
+</p>
 
 <p align="center">
   <img src="docs/record.png" alt="Record tab" width="30%">
