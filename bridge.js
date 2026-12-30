@@ -319,11 +319,11 @@ let label;if(e.keyCode===27)label=old;else if(e.keyCode===8||e.keyCode===46){d[k
 else{d[k]=e.keyCode;d[m]=mods;label=[e.ctrlKey&&'Ctrl',e.altKey&&'Alt',e.shiftKey&&'Shift',e.metaKey&&'Win',e.code.replace(/^(Key|Digit)/,'')].filter(Boolean).join('+')}
 b.textContent=label;removeEventListener('keydown',down,true)};addEventListener('keydown',down,true)});row(name,b)};
 const nums=(a,u)=>a.map(v=>[v,v+u]);
-sec('01 // General');select('Theme','theme',[['system','Same as Windows'],['light','Light'],['dark','Dark']]);{const box=el('div','flex items-center gap-1'),pick=el('input','w-9 h-7 p-0 cursor-pointer');pick.type='color';pick.value=acc;pick.title='Custom color';pick.oninput=()=>acc=pick.value;
+sec('01 // General');if(!S.addon){select('Theme','theme',[['system','Same as Windows'],['light','Light'],['dark','Dark']]);{const box=el('div','flex items-center gap-1'),pick=el('input','w-9 h-7 p-0 cursor-pointer');pick.type='color';pick.value=acc;pick.title='Custom color';pick.oninput=()=>acc=pick.value;
 ['#ceeb62','#4ade80','#38bdf8','#a78bfa','#f472b6','#fb923c','#f87171'].forEach(v=>{const b=el('button','w-5 h-5 rounded-sm');b.type='button';b.title=v;b.style.background=v;on(b,()=>pick.value=acc=v);box.append(b)});
-box.append(pick);row('Accent color',box)}
-toggle('Launch with Windows','start_with_windows');toggle('Clip sound','save_sound');input('Sound file (.wav, empty = default)','save_sound_file',true);
-{const b=el('button',T.key,'Check for Updates');b.type='button';on(b,()=>{toast('Checking for updates…',true);post('update-check')});row('Version '+S.version,b)}
+box.append(pick);row('Accent color',box)}}
+if(!S.addon)toggle('Launch with Windows','start_with_windows');toggle('Clip sound','save_sound');input('Sound file (.wav, empty = default)','save_sound_file',true);
+if(!S.addon){const b=el('button',T.key,'Check for Updates');b.type='button';on(b,()=>{toast('Checking for updates…',true);post('update-check')});row('Version '+S.version,b)}
 sec('02 // Hotkeys');hotkey('Save clip','hotkey_key','hotkey_modifiers',c.hk);hotkey('Start / stop recording','record_hotkey_key','record_hotkey_modifiers',c.rhk);
 sec('03 // Video');select('Display','monitor',D.screens.map((t,i)=>[i,t]));select('Resolution','resolution',[[0,'Native'],[1440,'1440p'],[1080,'1080p'],[900,'900p'],[720,'720p']]);
 select('Frame rate','fps',nums([30,60,90,120,144,165,240,360],' FPS'));select('Bitrate','bitrate_mbps',nums([5,8,10,15,20,30,40,50,60,80,100,150],' Mbps'));

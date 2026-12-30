@@ -17,6 +17,7 @@ use windows::core::{BOOL, PCSTR, PCWSTR, w};
 use crate::config::Theme;
 
 pub fn is_dark(theme: Theme) -> bool {
+    if let Some(dark) = crate::addon::dark() { return dark; }
     match theme {
         Theme::System => !crate::util::apps_use_light_theme(),
         Theme::Light => false,

@@ -110,7 +110,7 @@ impl Default for Config {
 
 impl Config {
     pub fn dir() -> String {
-        path::join(&known_folder(&FOLDERID_RoamingAppData).unwrap_or_else(|| ".".into()), "delta-clip")
+        path::join(&known_folder(&FOLDERID_RoamingAppData).unwrap_or_else(|| ".".into()), if crate::addon::ENABLED { "delta-clip-rustyfiles" } else { "delta-clip" })
     }
 
     fn path() -> String {

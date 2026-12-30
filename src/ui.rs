@@ -92,7 +92,7 @@ fn hex(s: &str) -> Option<u32> {
     let digits = s.trim().strip_prefix('#').filter(|d| d.len() == 6)?;
     u32::from_str_radix(digits, 16).ok()
 }
-pub(crate) fn accent() -> u32 { std::fs::read_to_string(accent_file()).ok().and_then(|s| hex(&s)).unwrap_or(0xceeb62) }
+pub(crate) fn accent() -> u32 { crate::addon::accent().unwrap_or_else(|| std::fs::read_to_string(accent_file()).ok().and_then(|s| hex(&s)).unwrap_or(0xceeb62)) }
 /// Swap the lime (and the light theme's darker ink) for the chosen colour.
 fn recolor(html: &str, c: u32) -> String {
     if c == 0xceeb62 { return html.into(); }
@@ -137,6 +137,7 @@ fn write_ico(path: &std::path::Path) -> std::io::Result<()> {
 /// Point the Desktop, Start menu and pinned taskbar shortcuts at that icon
 /// (Windows draws the taskbar button from the shortcut too).
 fn shortcut_icons() {
+    if crate::addon::ENABLED { return; }
     use windows::Win32::{System::Com::*, UI::Shell::*};
     use windows::core::{HSTRING, Interface};
     std::thread::spawn(|| unsafe {
@@ -209,8 +210,8 @@ fn state() -> Value {
         json!({"title": meta[name.as_ref()]["title"], "fav": meta[name.as_ref()]["fav"] == true, "id": id, "game": game(name.trim_end_matches(".mp4")), "mb": *len as f64 / 1048576.0, "v": len, "age": age, "s": length(p, *len)})
     }).collect();
     let cap = std::fs::read_to_string(cap_file()).ok().and_then(|s| s.parse::<u32>().ok()).unwrap_or(50);
-    let dark = match c.theme { Theme::Dark => true, Theme::Light => false, Theme::System => !util::apps_use_light_theme() };
-    json!({"dark": dark, "running": running(), "clips": list, "cap": cap, "version": crate::VERSION, "accent": format!("#{:06x}", accent()),
+    let dark = crate::theme::is_dark(c.theme);
+    json!({"addon": crate::addon::ENABLED, "dark": dark, "running": running(), "clips": list, "cap": cap, "version": crate::VERSION, "accent": format!("#{:06x}", accent()),
         "cfg": {"hotkey_key": c.hotkey_key, "hotkey_modifiers": c.hotkey_modifiers, "record_hotkey_key": c.record_hotkey_key, "record_hotkey_modifiers": c.record_hotkey_modifiers,
             "hk": util::hotkey_name(c.hotkey_modifiers, c.hotkey_key), "rhk": util::hotkey_name(c.record_hotkey_modifiers, c.record_hotkey_key),
             "replay_seconds": c.replay_seconds, "monitor": c.monitor, "resolution": c.resolution, "fps": c.fps, "bitrate_mbps": c.bitrate_mbps,
@@ -226,12 +227,12 @@ fn set(v: &Value) {
     macro_rules! flag { ($($f:ident)*) => { $(if let Some(x) = v[stringify!($f)].as_bool() { c.$f = x; })* } }
     macro_rules! text { ($($f:ident)*) => { $(if let Some(x) = v[stringify!($f)].as_str() { c.$f = x.into(); })* } }
     num!(hotkey_key hotkey_modifiers record_hotkey_key record_hotkey_modifiers replay_seconds monitor resolution fps bitrate_mbps microphone_volume);
-    flag!(capture_cursor keep_stretched system_audio microphone separate_audio_tracks save_sound notifications start_with_windows);
+    flag!(capture_cursor keep_stretched system_audio microphone separate_audio_tracks save_sound notifications);
     text!(system_audio_device microphone_device save_folder save_sound_file encoder);
     if let Some(x) = v["app_tracks"].as_str() { c.app_tracks = x.lines().map(str::trim).filter(|l| !l.is_empty()).map(Into::into).collect(); }
     if let Some(t) = Theme::ALL.into_iter().find(|t| v["theme"] == t.name()) { c.theme = t; }
     let _ = c.save();
-    util::set_autostart(c.start_with_windows);
+    if !crate::addon::ENABLED { if let Some(x) = v["start_with_windows"].as_bool() { c.start_with_windows = x; let _ = c.save(); } util::set_autostart(c.start_with_windows); }
     engine(app::WM_RELOAD, 0);
 }
 fn find(id: &str) -> Option<PathBuf> {
@@ -248,6 +249,7 @@ pub(crate) fn serve(req: Request<Vec<u8>>) -> Response<Cow<'static, [u8]>> {
         return video(id, range).unwrap_or_else(|| Response::builder().status(404).body(Cow::Borrowed(&b""[..])).unwrap());
     }
     match path {
+        "/addon-look" => reply("application/json", Cow::Owned(crate::addon::look().unwrap_or(Value::Null).to_string().into_bytes())),
         "/tray" => reply("text/html; charset=utf-8", Cow::Owned(crate::tray::page(req.uri().query() == Some("menu")).into_bytes())),
         "/goto" => {
             let file = PathBuf::from(Config::dir()).join("goto.txt");
@@ -268,7 +270,7 @@ pub(crate) fn serve(req: Request<Vec<u8>>) -> Response<Cow<'static, [u8]>> {
             let s = state();
             let html = if s["dark"] == true { include_str!("../ui/app-dark.html") } else { include_str!("../ui/app-light.html") };
             let html = recolor(html, accent());
-            let script = format!("<script>window.S={};\n{}</script></body>", s.to_string().replace('<', "\\u003c"), include_str!("../bridge.js"));
+            let script = format!("<script>window.S={};\n{}</script></body>", s.to_string().replace('<', "\\u003c"), format!("{}\n{}", include_str!("../bridge.js"), if crate::addon::ENABLED { include_str!("../ui/rustyfiles-look.js") } else { "" }));
             reply("text/html; charset=utf-8", Cow::Owned(html.replace("</body>", &script).into_bytes()))
         }
         _ => match path.strip_prefix("/t/").and_then(find).and_then(|p| thumb(&p).ok()) {
@@ -290,6 +292,7 @@ fn tell(events: &Events, v: Value) { let _ = events.send_event(json!({"k": "upda
 /// Ask GitHub in the background. `asked` is the Settings button, as opposed to
 /// the check when the window opens.
 fn check_update(events: Events, asked: bool) {
+    if crate::addon::ENABLED { return; }
     std::thread::spawn(move || match crate::update::check() {
         Ok(Some(r)) => {
             tell(&events, json!({"state": "available", "current": crate::VERSION, "version": r.version, "notes": r.notes}));
@@ -332,10 +335,10 @@ fn start_update(events: Events) {
 }
 
 pub fn run() {
-    let _one = unsafe { windows::Win32::System::Threading::CreateMutexW(None, true, windows::core::w!("Local\\DeltaClip.Ui")) };
+    let _one = unsafe { windows::Win32::System::Threading::CreateMutexW(None, true, if crate::addon::ENABLED { windows::core::w!("Local\\DeltaClip.RustyFiles.Ui") } else { windows::core::w!("Local\\DeltaClip.Ui") }) };
     if unsafe { windows::Win32::Foundation::GetLastError() } == windows::Win32::Foundation::ERROR_ALREADY_EXISTS {
         use windows::Win32::UI::WindowsAndMessaging::*;
-        unsafe { if let Ok(h) = FindWindowW(windows::core::w!("Window Class"), windows::core::w!("DELTA CLIP")) { let _ = ShowWindow(h, SW_RESTORE); let _ = SetForegroundWindow(h); } }
+        unsafe { if let Ok(h) = FindWindowW(windows::core::w!("Window Class"), crate::APP_TITLE_W) { let _ = ShowWindow(h, SW_RESTORE); let _ = SetForegroundWindow(h); } }
         return;
     }
     let _ = unsafe { windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_APARTMENTTHREADED) };
@@ -343,7 +346,7 @@ pub fn run() {
     if !engine_exists() { start_engine(); }
     use tao::platform::windows::WindowBuilderExtWindows;
     let events = EventLoopBuilder::<String>::with_user_event().build();
-    let window = WindowBuilder::new().with_title("DELTA CLIP").with_decorations(false).with_resizable(false)
+    let window = WindowBuilder::new().with_title(crate::APP_TITLE).with_decorations(false).with_resizable(false)
         .with_undecorated_shadow(false)
         .with_visible(false)
         .with_window_icon(app_icon())
@@ -393,6 +396,7 @@ pub fn run() {
                 let m: Value = serde_json::from_str(&msg).unwrap_or_default();
                 let v = &m["v"];
                 match m["k"].as_str().unwrap_or("") {
+                    "addon-look-changed" => { paint_frame(owner, state()["dark"] == true); window.set_window_icon(app_icon()); },
                     "ready" => { window.set_visible(true); shown = true; check_update(again.clone(), false); }
                     "update-check" => check_update(again.clone(), true),
                     "update-now" => start_update(again.clone()),

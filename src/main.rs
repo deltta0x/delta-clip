@@ -8,6 +8,7 @@
 #[cfg_attr(all(feature = "nostd", not(test)), macro_use)]
 extern crate alloc;
 
+mod addon;
 mod app;
 mod audio;
 mod auto;
@@ -33,6 +34,15 @@ mod update;
 mod update_core;
 mod util;
 
+#[cfg(feature = "rustyfiles-addon")]
+pub const APP_TITLE: &str = "DELTA CLIP (RustyFiles)";
+#[cfg(not(feature = "rustyfiles-addon"))]
+pub const APP_TITLE: &str = "DELTA CLIP";
+#[cfg(feature = "rustyfiles-addon")]
+pub const APP_TITLE_W: windows::core::PCWSTR = w!("DELTA CLIP (RustyFiles)");
+#[cfg(not(feature = "rustyfiles-addon"))]
+pub const APP_TITLE_W: windows::core::PCWSTR = w!("DELTA CLIP");
+
 use windows::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, LPARAM, WPARAM};
 use windows::Win32::Media::MediaFoundation::{MF_VERSION, MFSTARTUP_FULL, MFShutdown, MFStartup};
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
@@ -54,6 +64,10 @@ pub const VERSION: &str = match option_env!("DELTA_CLIP_VERSION") {
 fn main() {
     let args: alloc::vec::Vec<_> = std::env::args().collect();
     let value = |flag: &str| args.iter().position(|a| a == flag).map(|i| args.get(i + 1).map_or("", |v| v.as_str()));
+    if addon::ENABLED && args.iter().any(|a| a == "--uninstall") {
+        addon::before_remove();
+        return;
+    }
     if let Some(name) = value("--do") {
         return tray::act(name);
     }
@@ -68,7 +82,7 @@ fn main() {
         let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
 
         // Single instance: a second launch just opens the running one's settings.
-        let _mutex = CreateMutexW(None, true, w!("Local\\DeltaClip.SingleInstance"));
+        let _mutex = CreateMutexW(None, true, if addon::ENABLED { w!("Local\\DeltaClip.RustyFiles.Engine") } else { w!("Local\\DeltaClip.SingleInstance") });
         if GetLastError() == ERROR_ALREADY_EXISTS {
             if let Ok(hwnd) = FindWindowW(app::WINDOW_CLASS, None) {
                 let _ = PostMessageW(Some(hwnd), app::WM_SHOW_SETTINGS, WPARAM(0), LPARAM(0));

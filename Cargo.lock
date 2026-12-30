@@ -280,7 +280,7 @@ dependencies = [
 
 [[package]]
 name = "delta-clip"
-version = "1.7.11"
+version = "1.7.12"
 dependencies = [
  "png",
  "serde_json",

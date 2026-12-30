@@ -1,1 +1,2 @@
-- Updates from inside the app: DELTA CLIP checks GitHub when it opens, and Settings has "Check for Updates".
+- Add an optional RustyFiles add-on build with live appearance support and a separate settings directory.
+- The release includes an x64 add-on ZIP and the regular Windows installer.

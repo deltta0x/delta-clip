@@ -64,7 +64,7 @@ pub const WM_PREPARE_UPDATE: u32 = WM_APP + 7;
 const TIMER_UPDATE: usize = 90;
 /// Clips still being written to disk.
 static SAVING: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
-pub const WINDOW_CLASS: PCWSTR = w!("DeltaClipTrayWindow");
+pub const WINDOW_CLASS: PCWSTR = if cfg!(feature = "rustyfiles-addon") { w!("DeltaClipRustyFilesTrayWindow") } else { w!("DeltaClipTrayWindow") };
 
 const HOTKEY_SAVE: i32 = 1;
 const HOTKEY_RECORD: i32 = 2;
@@ -161,7 +161,7 @@ pub fn run(first_run: bool) {
         .unwrap();
 
         let cfg = Config::load();
-        if cfg.start_with_windows {
+        if !crate::addon::ENABLED && cfg.start_with_windows {
             // Re-point the startup entry at this exe in case it was moved or
             // replaced by a newer build somewhere else.
             util::set_autostart(true);
@@ -521,7 +521,7 @@ impl App {
         if hotkeys(&old) != hotkeys(&self.cfg) || !self.hotkey_ok || !self.record_hotkey_ok {
             self.register_hotkeys();
         }
-        if old.start_with_windows != self.cfg.start_with_windows {
+        if !crate::addon::ENABLED && old.start_with_windows != self.cfg.start_with_windows {
             util::set_autostart(self.cfg.start_with_windows);
         }
         if old.theme != self.cfg.theme {
@@ -545,7 +545,7 @@ fn open_ui() {
 fn close_ui() {
     use windows::Win32::UI::WindowsAndMessaging::{FindWindowW, PostMessageW, WM_CLOSE};
     unsafe {
-        if let Ok(window) = FindWindowW(windows::core::w!("Window Class"), windows::core::w!("DELTA CLIP")) {
+        if let Ok(window) = FindWindowW(windows::core::w!("Window Class"), crate::APP_TITLE_W) {
             let _ = PostMessageW(Some(window), WM_CLOSE, WPARAM(0), LPARAM(0));
         }
     }

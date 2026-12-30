@@ -1,6 +1,6 @@
 [package]
 name = "delta-clip"
-version = "1.7.11"
+version = "1.7.12"
 edition = "2024"
 description = "Lightweight always-on replay buffer for Windows"
 license = "MIT"
@@ -9,6 +9,7 @@ repository = "https://github.com/deltta0x/delta-clip"
 [features]
 # Build without Rust's std; see src/rt.rs.
 nostd = []
+rustyfiles-addon = []
 
 [dependencies]
 wry = "0.53"

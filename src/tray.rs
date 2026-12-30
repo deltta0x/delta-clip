@@ -29,6 +29,7 @@ pub fn act(name: &str) {
 }
 
 fn is_dark(c: &Config) -> bool {
+    if let Some(dark) = crate::addon::dark() { return dark; }
     match c.theme { Theme::Dark => true, Theme::Light => false, Theme::System => !util::apps_use_light_theme() }
 }
 
@@ -120,6 +121,7 @@ fn task_icon(name: &str, mask: &[u8], rgb: u32) -> Option<PathBuf> {
 /// Right-click tasks on the taskbar button (and on a pinned icon). Windows draws
 /// this list itself; we choose the entries, their icons and the separator.
 pub fn jump_list() {
+    if crate::addon::ENABLED { return; }
     use windows::Win32::{Storage::EnhancedStorage::{PKEY_AppUserModel_IsDestListSeparator, PKEY_Title}, System::Com::*, System::Com::StructuredStorage::PROPVARIANT};
     use windows::Win32::UI::Shell::{*, Common::*, PropertiesSystem::IPropertyStore};
     use windows::core::{HSTRING, Interface, Result};
